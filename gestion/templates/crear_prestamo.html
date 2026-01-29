@@ -1,0 +1,65 @@
+{% extends "index.html" %}
+{% block contenido %}
+
+<div class="container mt-4 d-flex justify-content-center">
+
+<div class="card shadow-lg border-0 rounded-4 p-4"
+     style="max-width:550px;width:100%;background:#f4f9ff;">
+
+<h3 class="text-center mb-4 fw-bold" style="color:#00269C;">
+    <i class="bi bi-arrow-left-right"></i> Crear préstamo
+</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color:#00269C;">Libro</label>
+    <select id="id_libro" name="libro" required
+            class="form-select rounded-pill" style="border:1px solid #00269C;">
+        <option value="">-- Seleccionar libro --</option>
+        {% for libro in libros %}
+            <option value="{{ libro.id }}">{{ libro.titulo }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color:#00269C;">Usuario</label>
+    <select id="id_usuario" name="usuario" required
+            class="form-select rounded-pill" style="border:1px solid #00269C;">
+        <option value="">-- Seleccionar usuario --</option>
+        {% for usuario in usuarios %}
+            <option value="{{ usuario.id }}">{{ usuario.username }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<div class="mb-4">
+    <label class="form-label fw-semibold" style="color:#00269C;">Fecha préstamo</label>
+    <input type="date" id="id_fecha_prestamo" name="fecha_prestamo"
+           value="{{ fecha }}" required
+           class="form-control rounded-pill" style="border:1px solid #00269C;">
+</div>
+
+<div class="text-center">
+    <button type="submit"
+            class="btn rounded-pill px-5"
+            style="background:#00c8ff;color:#00269C;font-weight:600;">
+        <i class="bi bi-save"></i> Crear préstamo
+    </button>
+
+
+    <a href="{% url 'lista_prestamos' %}"
+       class="btn rounded-pill px-5"
+       style="background:#e3ecff;color:#00269C;border:1px solid #00269C;font-weight:600;">
+        <i class="bi bi-eye"></i> Ver préstamos
+    </a>
+
+</div>
+
+</form>
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Panel Principal</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f7ff, #b3ecff);
+        }
+        .navbar {
+            background: linear-gradient(90deg, #00e5ff, #0066ff);
+        }
+        .navbar-brand, .nav-link {
+            color: #ffffff !important;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+        .nav-link:hover{
+            color:#cfffff !important;
+            text-shadow:0 0 8px rgba(255,255,255,.6);
+        }
+        .card {
+            border-radius: 1.2rem;
+            box-shadow: 0 10px 25px rgba(0,102,255,.18);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(0,102,255,.35);
+            transition: .3s ease;
+        }
+        h1{
+            color:#0033cc;
+            text-shadow:0 0 12px rgba(0,229,255,.45);
+        }
+        footer {
+            background: linear-gradient(90deg, #0066ff, #00e5ff);
+            color: white;
+            margin-top: 40px;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'index' %}"><i class="bi bi-book-half"></i> Biblioteca</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'libros' %}"><i class="bi bi-journal-bookmark"></i> Libros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'lista_autores' %}"><i class="bi bi-person-lines-fill"></i> Autores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'multas' %}"><i class="bi bi-cash-stack"></i> Multas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'lista_prestamos' %}"><i class="bi bi-arrow-left-right"></i> Préstamos</a>
+                    </li>
+                    {% if not user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}"><i class="bi bi-arrow-left-right"></i> Ingresar</a>
+                    </li>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                    <form method='post' action="{% url 'logout' %}">
+                        {% csrf_token %}
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'logout' %}" class="d-flex">
+                            {% csrf_token %}
+                            <button type="submit"
+                                    class="btn rounded-pill px-4 ms-2"
+                                    style="background:#ff4d4d;color:white;font-weight:600;">
+                                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
+
+                </form>
+                {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container mt-5">
+        <h1 class="text-center mb-4 fw-bold">Biblioteca</h1>
+        {% block contenido %}
+        {% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

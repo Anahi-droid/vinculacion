@@ -1,0 +1,59 @@
+{% extends "index.html" %}
+
+{% block contenido %}
+
+<div class="container mt-4 d-flex justify-content-center">
+
+<div class="card shadow-lg border-0 rounded-4 p-4"
+     style="max-width:550px;width:100%;background:#f4f9ff;">
+
+<h3 class="text-center mb-4 fw-bold" style="color:#00269C;">
+    <i class="bi bi-cash-stack"></i> Crear multa
+</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color:#00269C;">Préstamo</label>
+    <select name="prestamo" class="form-select rounded-pill" required style="border:1px solid #00269C;">
+        <option value="">-- Seleccione préstamo --</option>
+        {% for p in prestamos %}
+        <option value="{{ p.id }}">{{ p }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color:#00269C;">Tipo de multa</label>
+    <select name="tipo" class="form-select rounded-pill" required style="border:1px solid #00269C;">
+        <option value="">-- Seleccione tipo --</option>
+        <option value="r">Retraso</option>
+        <option value="p">Pérdida</option>
+        <option value="d">Deterioro</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-semibold" style="color:#00269C;">Monto ($)</label>
+    <input type="number" step="0.01" name="monto"
+           class="form-control rounded-pill" required style="border:1px solid #00269C;">
+</div>
+
+<div class="form-check mb-4">
+    <input type="checkbox" name="pagada" class="form-check-input">
+    <label class="form-check-label fw-semibold" style="color:#00269C;">Multa pagada</label>
+</div>
+
+<div class="text-center">
+    <button class="btn rounded-pill px-5"
+            style="background:#00c8ff;color:#00269C;font-weight:600;">
+        <i class="bi bi-save"></i> Guardar multa
+    </button>
+</div>
+
+</form>
+</div>
+</div>
+
+{% endblock %}

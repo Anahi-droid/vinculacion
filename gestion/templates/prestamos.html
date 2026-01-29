@@ -1,0 +1,94 @@
+{% extends "index.html" %}
+
+{% block contenido %}
+
+<div class="container mt-4">
+
+
+    <style>
+    .table-primary{
+    --bs-table-bg: #00269C !important;
+    --bs-table-color: #ffffff !important;
+    --bs-table-border-color: #00269C !important;
+    }
+    </style>
+
+
+    <h2 class="mb-4 text-center">
+        <i class="bi bi-arrow-left-right text-primary"></i> Préstamos registrados
+    </h2>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Libro</th>
+                            <th>Usuario</th>
+                            <th>Fecha préstamo</th>
+                            <th>Fecha límite</th>
+                            <th>Fecha devolución</th>
+                            <th>Días retraso</th>
+                            <th>Multa</th>
+                            <th>Acción</th>   <!-- 👈 agregado -->
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for prestamo in prestamos %}
+                        <tr>
+                            <td class="fw-semibold">{{ prestamo.libro }}</td>
+                            <td>{{ prestamo.usuario }}</td>
+                            <td>{{ prestamo.fecha_prestamos }}</td>
+                            <td>{{ prestamo.fecha_max }}</td>
+                            <td>{{ prestamo.fecha_devolucion|default:"—" }}</td>
+
+                            <td>
+                                {% if prestamo.dias_retraso > 0 %}
+                                    <span class="badge bg-danger">{{ prestamo.dias_retraso }}</span>
+                                {% else %}
+                                    <span class="badge bg-success">0</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="fw-bold">${{ prestamo.multa_retraso }}</td>
+
+                            <!-- 👇 agregado -->
+                            <td>
+                            {% if not prestamo.fecha_devolucion %}
+                                <a href="{% url 'devolver_prestamo' prestamo.id %}"
+                                   class="btn btn-sm btn-outline-success rounded-pill">
+                                   <i class="bi bi-check-circle"></i> Devolver
+                                </a>
+                            {% else %}
+                                <span class="badge bg-secondary">Devuelto</span>
+                            {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-muted py-4">
+                                No hay préstamos registrados
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="text-end mt-3">
+                <a href="{% url 'crear_prestamo' %}" class="btn btn-success rounded-pill px-4">
+                    <i class="bi bi-plus-circle"></i> Crear préstamo
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

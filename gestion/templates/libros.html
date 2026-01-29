@@ -1,0 +1,164 @@
+{% extends "index.html" %}
+
+{% block contenido %}
+
+<div class="container mt-4">
+
+<style>
+.table-primary {
+    --bs-table-bg: #00269C !important;
+    --bs-table-color: #ffffff !important;
+    --bs-table-border-color: #cbb59a !important;
+}
+</style>
+
+<h2 class="mb-4 text-center">
+    <i class="bi bi-journal-bookmark-fill text-primary"></i> Libros registrados
+</h2>
+
+<!-- BUSCADOR ISBN (Odoo + OpenLibrary) -->
+<div class="d-flex justify-content-end mb-3">
+    <form action="{% url 'importar_libro' %}" method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <input type="text" name="isbn" placeholder="Ingrese ISBN" required
+               class="form-control rounded-pill" style="max-width:230px;">
+
+        <button type="submit" class="btn btn-primary rounded-pill">
+            <i class="bi bi-cloud-arrow-down"></i> Buscar (Odoo + OpenLibrary)
+        </button>
+    </form>
+</div>
+
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-4">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Portada</th>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Disponible</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for libro in libros %}
+                    <tr>
+
+                        <td>
+                            {% if libro.portada %}
+                                <img src="{{ libro.portada }}"
+                                     style="height:70px;border-radius:6px"
+                                     class="shadow-sm">
+                            {% else %}
+                                <span class="text-muted">Sin portada</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="fw-semibold text-start">
+                            {{ libro.titulo }}
+                            {% if libro.isbn %}
+                                <div class="small text-muted">
+                                    ISBN: {{ libro.isbn }}
+                                </div>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if libro.autor %}
+                                {{ libro.autor.nombre }} {{ libro.autor.apellido }}
+                            {% else %}
+                                <span class="text-muted">Sin autor</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if libro.disponible %}
+                                <span class="badge bg-success">Sí</span>
+                            {% else %}
+                                <span class="badge bg-danger">No</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- ACCIONES CRUD -->
+                        <td class="text-end">
+                            <a href="{% url 'editar_libro' libro.id %}"
+                               class="btn btn-sm btn-outline-primary me-1">
+                                <i class="bi bi-pencil-square"></i> Editar
+                            </a>
+
+                            <a href="{% url 'eliminar_libro' libro.id %}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('¿Seguro que deseas eliminar este libro?');">
+                                <i class="bi bi-trash3"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-muted py-4">
+                            No hay libros registrados
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- BOTONES INFERIORES -->
+<div class="d-flex justify-content-end gap-2 mt-3">
+
+    <a href="{% url 'reporte_libros' %}" class="btn btn-outline-primary rounded-pill shadow-sm">
+        <i class="bi bi-file-earmark-pdf-fill"></i> Reporte PDF
+    </a>
+
+    <a href="{% url 'crear_libro' %}" class="btn btn-success rounded-pill shadow-sm">
+        <i class="bi bi-plus-circle"></i> Crear libro
+    </a>
+
+</div>
+
+<!-- PAGINACIÓN -->
+{% if is_paginated %}
+<div class="d-flex justify-content-center mt-4">
+    <nav>
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">Primera</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                </li>
+            {% endif %}
+
+            <li class="page-item disabled">
+                <span class="page-link">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Última</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+</div>
+
+{% endblock %}
